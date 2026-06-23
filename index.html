@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FolioProtect — Magazin Folii</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f4;
+  --bg-tertiary: #f0efed;
+  --text-primary: #1c1c1b;
+  --text-secondary: #6b6b69;
+  --border-light: rgba(0,0,0,0.10);
+  --border-medium: rgba(0,0,0,0.18);
+  --border-strong: rgba(0,0,0,0.28);
+  --accent: #1a6bff;
+  --accent-light: #e8f0ff;
+  --accent-dark: #0a4bcc;
+  --success: #16a34a;
+  --success-light: #dcfce7;
+  --danger: #dc2626;
+  --danger-light: #fee2e2;
+  --warn: #d97706;
+  --warn-light: #fef3c7;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #1c1c1e;
+    --bg-secondary: #2c2c2e;
+    --bg-tertiary: #18181a;
+    --text-primary: #f5f5f0;
+    --text-secondary: #a0a09e;
+    --border-light: rgba(255,255,255,0.08);
+    --border-medium: rgba(255,255,255,0.15);
+    --border-strong: rgba(255,255,255,0.22);
+    --accent-light: #1a3066;
+  }
+}
+
+html, body { height: 100%; }
+body { font-family: var(--font); background: var(--bg-tertiary); color: var(--text-primary); min-height: 100vh; }
+
+/* HEADER */
+.header {
+  background: var(--bg-primary);
+  border-bottom: 0.5px solid var(--border-light);
+  padding: 0 1.5rem;
+  display: flex; align-items: center; gap: 1rem;
+  height: 56px; position: sticky; top: 0; z-index: 50;
+}
+.logo { font-size: 17px; font-weight: 600; color: var(--text-primary); display: flex; align-items: center; gap: 8px; text-decoration: none; }
+.logo i { color: var(--accent); font-size: 22px; }
+.header-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.header-nav { display: flex; gap: 4px; }
+.nav-btn {
+  padding: 6px 14px; border-radius: 8px; border: none; background: transparent;
+  cursor: pointer; font-size: 13px; color: var(--text-secondary);
+  display: flex; align-items: center; gap: 6px; font-family: var(--font); transition: all 0.15s;
+}
+.nav-btn:hover { background: var(--bg-secondary); color: var(--text-primary); }
+.nav-btn.active { background: var(--bg-secondary); color: var(--text-primary); font-weight: 500; }
+.badge-count {
+  background: var(--accent); color: #fff; font-size: 11px; font-weight: 600;
+  border-radius: 10px; padding: 1px 6px; min-width: 18px; text-align: center;
+}
+
+/* CART BUTTON */
+.cart-btn {
+  display: flex; align-items: center; gap: 7px;
+  padding: 7px 14px; border-radius: 8px;
+  border: 0.5px solid var(--border-medium);
+  background: var(--bg-primary); cursor: pointer;
+  font-size: 13px; color: var(--text-primary); font-family: var(--font);
+  transition: all 0.15s; white-space: nowrap;
+}
+.cart-btn:hover { background: var(--bg-secondary); }
+.cart-badge {
+  background: var(--accent); color: #fff; font-size: 11px; font-weight: 600;
+  border-radius: 10px; padding: 1px 7px; min-width: 20px; text-align: center;
+}
+
+/* PAGES */
+.page { display: none; padding: 1.5rem; max-width: 1200px; margin: 0 auto; }
+.page.active { display: block; }
+
+/* STATS */
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 1.5rem; }
+.stat-card { background: var(--bg-primary); border: 0.5px solid var(--border-light); border-radius: var(--radius); padding: 1rem 1.25rem; }
+.stat-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; }
+.stat-value { font-size: 22px; font-weight: 500; color: var(--text-primary); }
+.stat-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+/* SECTION HEADER */
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; flex-wrap: wrap; gap: 10px; }
+.section-title { font-size: 15px; font-weight: 500; color: var(--text-primary); }
+
+/* BUTTONS */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 8px; border: 0.5px solid var(--border-medium);
+  background: var(--bg-primary); cursor: pointer; font-size: 13px;
+  color: var(--text-primary); font-family: var(--font); transition: all 0.15s;
+  white-space: nowrap; text-decoration: none;
+}
+.btn:hover { background: var(--bg-secondary); }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+.btn-success:hover { background: #126638; }
+.btn-danger { color: var(--danger); border-color: transparent; }
+.btn-danger:hover { background: var(--danger-light); }
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+
+/* FILTER */
+.filter-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.filter-chip {
+  padding: 5px 12px; border-radius: 20px; border: 0.5px solid var(--border-medium);
+  background: var(--bg-primary); cursor: pointer; font-size: 12px;
+  color: var(--text-secondary); font-family: var(--font); transition: all 0.12s;
+}
+.filter-chip:hover { background: var(--bg-secondary); color: var(--text-primary); }
+.filter-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* SEARCH */
+.search-bar {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg-primary); border: 0.5px solid var(--border-medium);
+  border-radius: 8px; padding: 7px 12px; width: 220px;
+}
+.search-bar i { color: var(--text-secondary); font-size: 16px; }
+.search-bar input {
+  border: none; background: transparent; color: var(--text-primary);
+  font-size: 13px; width: 100%; outline: none; font-family: var(--font);
+}
+
+/* CATALOG GRID */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+.product-card {
+  background: var(--bg-primary); border: 0.5px solid var(--border-light);
+  border-radius: var(--radius); overflow: hidden; transition: border-color 0.15s, box-shadow 0.15s;
+  display: flex; flex-direction: column;
+}
+.product-card:hover { border-color: var(--border-strong); box-shadow: 0 2px 10px rgba(0,0,0,0.07); }
+.product-thumb {
+  height: 110px; background: var(--bg-secondary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 44px; position: relative; cursor: pointer;
+}
+.product-thumb:hover .thumb-overlay { opacity: 1; }
+.thumb-overlay {
+  position: absolute; inset: 0; background: rgba(26,107,255,0.08);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.15s;
+  font-size: 13px; font-weight: 500; color: var(--accent);
+  gap: 5px;
+}
+.stock-badge { font-size: 11px; font-weight: 500; padding: 2px 7px; border-radius: 6px; }
+.stock-badge-abs { position: absolute; top: 8px; right: 8px; }
+.stock-ok { background: var(--success-light); color: var(--success); }
+.stock-low { background: var(--warn-light); color: var(--warn); }
+.stock-out { background: var(--danger-light); color: var(--danger); }
+.product-body { padding: 12px; flex: 1; display: flex; flex-direction: column; }
+.product-name { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 3px; }
+.product-meta { font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; line-height: 1.4; }
+.product-price { font-size: 16px; font-weight: 600; color: var(--accent); margin-bottom: 10px; }
+.add-cart-btn {
+  width: 100%; padding: 8px; border-radius: 8px;
+  border: 0.5px solid var(--accent); background: var(--accent-light);
+  color: var(--accent); font-size: 13px; font-weight: 500; font-family: var(--font);
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+  transition: all 0.15s; margin-top: auto;
+}
+.add-cart-btn:hover { background: var(--accent); color: #fff; }
+.add-cart-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.add-cart-btn:disabled:hover { background: var(--accent-light); color: var(--accent); }
+
+/* STOC TABLE */
+.table-wrap { background: var(--bg-primary); border: 0.5px solid var(--border-light); border-radius: var(--radius); overflow: hidden; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 700px; }
+th {
+  padding: 10px 14px; text-align: left; font-size: 11px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary);
+  border-bottom: 0.5px solid var(--border-light); background: var(--bg-secondary);
+}
+td { padding: 11px 14px; border-bottom: 0.5px solid var(--border-light); color: var(--text-primary); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: var(--bg-secondary); }
+.stock-ctrl { display: flex; align-items: center; gap: 4px; }
+.stock-num { font-size: 12px; font-weight: 500; min-width: 28px; text-align: center; }
+.stock-btn {
+  width: 26px; height: 26px; border-radius: 6px; border: 0.5px solid var(--border-medium);
+  background: var(--bg-secondary); cursor: pointer; font-size: 15px;
+  color: var(--text-primary); font-family: var(--font); transition: all 0.12s;
+  display: flex; align-items: center; justify-content: center;
+}
+.stock-btn:hover { background: var(--bg-primary); border-color: var(--border-strong); }
+
+/* CART PANEL */
+.cart-panel {
+  position: fixed; right: 0; top: 56px; bottom: 0; width: 360px;
+  background: var(--bg-primary); border-left: 0.5px solid var(--border-light);
+  display: flex; flex-direction: column; z-index: 40;
+  transform: translateX(100%); transition: transform 0.25s ease;
+}
+.cart-panel.open { transform: translateX(0); }
+.cart-head {
+  padding: 1.25rem 1.5rem; border-bottom: 0.5px solid var(--border-light);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.cart-title { font-size: 15px; font-weight: 500; }
+.cart-body { flex: 1; overflow-y: auto; padding: 1rem; }
+.cart-empty { text-align: center; padding: 3rem 1rem; color: var(--text-secondary); }
+.cart-empty i { font-size: 40px; display: block; margin-bottom: 1rem; opacity: 0.35; }
+.cart-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 8px; margin-bottom: 6px;
+  border: 0.5px solid var(--border-light); background: var(--bg-secondary);
+}
+.cart-item-icon { font-size: 26px; flex-shrink: 0; }
+.cart-item-info { flex: 1; min-width: 0; }
+.cart-item-name { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cart-item-price { font-size: 12px; color: var(--text-secondary); }
+.cart-item-ctrl { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.cart-foot { padding: 1rem 1.5rem; border-top: 0.5px solid var(--border-light); }
+.cart-total { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.cart-total-label { font-size: 13px; color: var(--text-secondary); }
+.cart-total-val { font-size: 20px; font-weight: 600; color: var(--text-primary); }
+.cart-items-count { font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; }
+
+/* PRODUCT DETAIL MODAL */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+  display: none; align-items: center; justify-content: center; z-index: 100; padding: 1rem;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--bg-primary); border-radius: var(--radius-lg);
+  width: 480px; max-width: 100%;
+  border: 0.5px solid var(--border-medium); overflow: hidden;
+  max-height: 90vh; overflow-y: auto;
+}
+.modal-head {
+  padding: 1.25rem 1.5rem; border-bottom: 0.5px solid var(--border-light);
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; background: var(--bg-primary); z-index: 1;
+}
+.modal-title { font-size: 15px; font-weight: 500; }
+.modal-body { padding: 1.5rem; }
+.modal-foot { padding: 1rem 1.5rem; border-top: 0.5px solid var(--border-light); display: flex; justify-content: flex-end; gap: 8px; position: sticky; bottom: 0; background: var(--bg-primary); }
+
+/* PRODUCT DETAIL MODAL (catalog) */
+.detail-thumb {
+  height: 120px; background: var(--bg-secondary); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; font-size: 56px; margin-bottom: 1rem;
+}
+.detail-name { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+.detail-meta { font-size: 13px; color: var(--text-secondary); margin-bottom: 12px; }
+.detail-price { font-size: 22px; font-weight: 700; color: var(--accent); margin-bottom: 12px; }
+.detail-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.65; margin-bottom: 16px; }
+.detail-stock-info { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+
+/* STOC MODAL */
+label { font-size: 12px; font-weight: 500; color: var(--text-secondary); display: block; margin-bottom: 5px; }
+input[type=text], input[type=number], select, textarea {
+  width: 100%; padding: 8px 10px; border-radius: 8px;
+  border: 0.5px solid var(--border-medium); background: var(--bg-primary);
+  color: var(--text-primary); font-size: 13px; margin-bottom: 14px;
+  font-family: var(--font); transition: border-color 0.15s; appearance: auto;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(26,107,255,0.12); }
+textarea { resize: vertical; min-height: 80px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.emoji-pick { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.emoji-opt {
+  width: 40px; height: 40px; border-radius: 8px; border: 0.5px solid var(--border-medium);
+  background: var(--bg-secondary); cursor: pointer; font-size: 20px;
+  display: flex; align-items: center; justify-content: center; transition: all 0.12s;
+}
+.emoji-opt:hover { border-color: var(--accent); }
+.emoji-opt.selected { border-color: var(--accent); background: var(--accent-light); }
+
+/* DIVIDER */
+.divider { width: 1px; height: 18px; background: var(--border-light); margin: 0 4px; }
+
+/* EMPTY */
+.empty-state { text-align: center; padding: 3rem; color: var(--text-secondary); }
+.empty-state i { font-size: 40px; display: block; margin-bottom: 1rem; opacity: 0.4; }
+
+/* RAPORT */
+.raport-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.raport-card-head { padding: 12px 14px; border-bottom: 0.5px solid var(--border-light); font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 6px; }
+
+/* SUCCESS MODAL */
+.success-modal { text-align: center; padding: 2.5rem 1.5rem; }
+.success-icon { font-size: 52px; margin-bottom: 1rem; }
+.success-title { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.success-sub { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+.order-summary { background: var(--bg-secondary); border-radius: 10px; padding: 1rem; margin: 1.25rem 0; text-align: left; }
+.order-summary-row { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; }
+.order-summary-row:last-child { font-weight: 600; border-top: 0.5px solid var(--border-light); margin-top: 6px; padding-top: 10px; }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 1.5rem; right: 1.5rem;
+  background: var(--text-primary); color: var(--bg-primary);
+  padding: 10px 18px; border-radius: 10px; font-size: 13px;
+  transform: translateY(80px); opacity: 0; transition: all 0.25s; z-index: 300;
+  display: flex; align-items: center; gap: 8px; pointer-events: none;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+@media (max-width: 768px) {
+  .stats-row { grid-template-columns: repeat(2,1fr); }
+  .form-row { grid-template-columns: 1fr; }
+  .search-bar { width: 100%; }
+  .product-grid { grid-template-columns: repeat(2,1fr); }
+  .raport-grid { grid-template-columns: 1fr; }
+  .cart-panel { width: 100%; }
+}
+@media (max-width: 480px) {
+  .product-grid { grid-template-columns: 1fr; }
+  .page { padding: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="#">
+    <i class="ti ti-device-mobile" aria-hidden="true"></i>
+    FolioProtect
+  </a>
+  <div class="header-right">
+    <nav class="header-nav" aria-label="Navigare">
+      <button class="nav-btn active" onclick="showPage('catalog')" id="nav-catalog">
+        <i class="ti ti-layout-grid" aria-hidden="true"></i><span>Catalog</span>
+      </button>
+      <button class="nav-btn" onclick="showPage('stoc')" id="nav-stoc">
+        <i class="ti ti-package" aria-hidden="true"></i><span>Gestiune stoc</span>
+        <span class="badge-count" id="low-badge">0</span>
+      </button>
+      <button class="nav-btn" onclick="showPage('raport')" id="nav-raport">
+        <i class="ti ti-chart-bar" aria-hidden="true"></i><span>Raport</span>
+      </button>
+    </nav>
+    <button class="cart-btn" onclick="toggleCart()" id="cart-toggle-btn" aria-label="Coș de cumpărături">
+      <i class="ti ti-shopping-cart" aria-hidden="true"></i>
+      Coș
+      <span class="cart-badge" id="cart-badge">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- PAGE: CATALOG -->
+<main class="page active" id="page-catalog">
+  <div class="section-header">
+    <div class="filter-row">
+      <span class="section-title">Produse</span>
+      <div class="divider"></div>
+      <button class="filter-chip active" onclick="setFilter('toate',this)">Toate</button>
+      <button class="filter-chip" onclick="setFilter('Hidrogel',this)">Hidrogel</button>
+      <button class="filter-chip" onclick="setFilter('Sticlă',this)">Sticlă</button>
+      <button class="filter-chip" onclick="setFilter('Mat',this)">Mat</button>
+      <button class="filter-chip" onclick="setFilter('Privacy',this)">Privacy</button>
+    </div>
+    <div class="search-bar">
+      <i class="ti ti-search" aria-hidden="true"></i>
+      <input type="text" id="search-input" placeholder="Caută produs..." oninput="renderCatalog()" aria-label="Caută produs">
+    </div>
+  </div>
+  <div class="product-grid" id="product-grid" role="list"></div>
+</main>
+
+<!-- PAGE: GESTIUNE STOC -->
+<main class="page" id="page-stoc">
+  <div class="stats-row" id="stats-row"></div>
+  <div class="section-header">
+    <span class="section-title">Produse &amp; stoc</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <div class="search-bar">
+        <i class="ti ti-search" aria-hidden="true"></i>
+        <input type="text" id="stoc-search" placeholder="Caută..." oninput="renderStoc()" aria-label="Caută în stoc">
+      </div>
+      <button class="btn btn-primary" onclick="openAddModal()">
+        <i class="ti ti-plus" aria-hidden="true"></i> Adaugă produs
+      </button>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Produs</th>
+          <th>Categorie</th>
+          <th>Compatibilitate</th>
+          <th>Preț</th>
+          <th>Stoc</th>
+          <th>Status</th>
+          <th>Acțiuni</th>
+        </tr>
+      </thead>
+      <tbody id="stoc-tbody"></tbody>
+    </table>
+  </div>
+</main>
+
+<!-- PAGE: RAPORT -->
+<main class="page" id="page-raport">
+  <div class="stats-row" id="raport-stats"></div>
+  <div class="raport-grid">
+    <div class="table-wrap">
+      <div class="raport-card-head">
+        <i class="ti ti-trending-down" aria-hidden="true" style="color:var(--warn);"></i>
+        Produse cu stoc scăzut
+      </div>
+      <table><thead><tr><th>Produs</th><th>Stoc / Minim</th></tr></thead><tbody id="low-tbody"></tbody></table>
+    </div>
+    <div class="table-wrap">
+      <div class="raport-card-head">
+        <i class="ti ti-star" aria-hidden="true" style="color:var(--accent);"></i>
+        Cele mai scumpe
+      </div>
+      <table><thead><tr><th>Produs</th><th>Preț</th></tr></thead><tbody id="top-tbody"></tbody></table>
+    </div>
+  </div>
+</main>
+
+<!-- CART PANEL -->
+<aside class="cart-panel" id="cart-panel" aria-label="Coș de cumpărături">
+  <div class="cart-head">
+    <span class="cart-title"><i class="ti ti-shopping-cart" aria-hidden="true"></i> Coș de cumpărături</span>
+    <button class="btn btn-sm" onclick="toggleCart()" aria-label="Închide coș"><i class="ti ti-x"></i></button>
+  </div>
+  <div class="cart-body" id="cart-body"></div>
+  <div class="cart-foot" id="cart-foot" style="display:none;">
+    <div class="cart-items-count" id="cart-items-count"></div>
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-val" id="cart-total">0.00 RON</span>
+    </div>
+    <button class="btn btn-success" style="width:100%;justify-content:center;" onclick="finalizeOrder()">
+      <i class="ti ti-check" aria-hidden="true"></i> Finalizează comanda
+    </button>
+  </div>
+</aside>
+
+<!-- MODAL: PRODUS DETAIL (catalog) -->
+<div class="modal-overlay" id="detail-overlay" onclick="closeDetailOverlay(event)">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="modal-head">
+      <span class="modal-title" id="detail-modal-title">Detalii produs</span>
+      <button class="btn btn-sm" onclick="closeDetail()" aria-label="Închide"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body" id="detail-modal-body"></div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeDetail()">Închide</button>
+      <button class="btn btn-primary" id="detail-add-btn" onclick="addToCartFromDetail()">
+        <i class="ti ti-shopping-cart-plus" aria-hidden="true"></i> Adaugă în coș
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: EDIT/ADD PRODUS (stoc) -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOverlay(event)">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <span class="modal-title" id="modal-title">Adaugă produs</span>
+      <button class="btn btn-sm" onclick="closeModal()" aria-label="Închide"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <label>Pictogramă</label>
+      <div class="emoji-pick" id="emoji-pick">
+        <button type="button" class="emoji-opt selected" onclick="selectEmoji(this,'📱')" aria-pressed="true">📱</button>
+        <button type="button" class="emoji-opt" onclick="selectEmoji(this,'🛡️')" aria-pressed="false">🛡️</button>
+        <button type="button" class="emoji-opt" onclick="selectEmoji(this,'💎')" aria-pressed="false">💎</button>
+        <button type="button" class="emoji-opt" onclick="selectEmoji(this,'🔒')" aria-pressed="false">🔒</button>
+        <button type="button" class="emoji-opt" onclick="selectEmoji(this,'✨')" aria-pressed="false">✨</button>
+        <button type="button" class="emoji-opt" onclick="selectEmoji(this,'🌈')" aria-pressed="false">🌈</button>
+        <button type="button" class="emoji-opt" onclick="selectEmoji(this,'🪩')" aria-pressed="false">🪩</button>
+        <button type="button" class="emoji-opt" onclick="selectEmoji(this,'🕶️')" aria-pressed="false">🕶️</button>
+      </div>
+      <div class="form-row">
+        <div><label for="f-name">Nume produs *</label><input type="text" id="f-name" placeholder="ex: Folie Samsung S24"></div>
+        <div>
+          <label for="f-cat">Categorie *</label>
+          <select id="f-cat">
+            <option value="">Selectează...</option>
+            <option>Hidrogel</option><option>Sticlă</option><option>Mat</option>
+            <option>Privacy</option><option>Carbon</option><option>Ceramică</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div><label for="f-compat">Compatibilitate</label><input type="text" id="f-compat" placeholder="ex: Samsung S24, S24+"></div>
+        <div><label for="f-price">Preț (RON) *</label><input type="number" id="f-price" placeholder="29.99" min="0" step="0.01"></div>
+      </div>
+      <div class="form-row">
+        <div><label for="f-stock">Stoc *</label><input type="number" id="f-stock" placeholder="50" min="0" step="1"></div>
+        <div><label for="f-low">Prag alertă stoc scăzut</label><input type="number" id="f-low" placeholder="5" min="0" step="1"></div>
+      </div>
+      <label for="f-desc">Descriere produs</label>
+      <textarea id="f-desc" placeholder="Descriere detaliată a foliei, caracteristici, avantaje..."></textarea>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal()">Anulează</button>
+      <button class="btn btn-primary" onclick="saveProduct()"><i class="ti ti-check"></i> Salvează</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: COMANDA FINALIZATA -->
+<div class="modal-overlay" id="order-overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="order-title">
+    <div class="success-modal">
+      <div class="success-icon">🎉</div>
+      <div class="success-title" id="order-title">Comandă plasată cu succes!</div>
+      <div class="success-sub">Mulțumim pentru comandă. Produsele au fost rezervate.</div>
+      <div class="order-summary" id="order-summary"></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="closeOrderModal()">
+        <i class="ti ti-arrow-left"></i> Înapoi la catalog
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ====== DATE ====== */
+let products = [
+
+  { id:1, icon:'📱', name:'Folie Hidrogel Full Cover', cat:'Hidrogel', compat:'Universal', price:19.99, stock:42, low:5, desc:'Folie de protecție din hidrogel de înaltă calitate care acoperă întreaga suprafață a ecranului. Se potrivește perfect pe orice curbură, absoarbe impacturile și se repară singură la micro-zgârieturi ușoare.' },
+  { id:2, icon:'💎', name:'Sticlă Temperată 9H', cat:'Sticlă', compat:'iPhone 15 / 15 Pro', price:34.99, stock:28, low:10, desc:'Sticlă temperată premium cu duritate 9H. Protecție superioară împotriva zgârieturilor și căderilor. Transparență 99.9%, compatibilă cu senzorul de amprentă in-display.' },
+  { id:3, icon:'🕶️', name:'Folie Privacy Anti-Spionaj', cat:'Privacy', compat:'Samsung S24', price:44.99, stock:3, low:5, desc:'Folie cu filtru de confidențialitate care limitează unghiul de vizualizare la 30°. Ideal pentru utilizarea telefonului în spații publice. Protejează ecranul și informațiile personale simultan.' },
+  { id:4, icon:'✨', name:'Folie Mat Anti-Amprente', cat:'Mat', compat:'Xiaomi 14', price:24.99, stock:0, low:5, desc:'Folie cu finisaj mat care elimină reflexiile și amprentele digitale. Experiență de scris similară hârtiei, perfectă pentru utilizatorii de stylus sau cei care preferă un ecran mat.' },
+  { id:5, icon:'🛡️', name:'Folie Ceramică Flexibilă', cat:'Ceramică', compat:'Huawei P60', price:29.99, stock:15, low:8, desc:'Folie din ceramică flexibilă — combinația perfectă între rezistența sticlei și flexibilitatea hidrogelului. Nu se ciobește la impact, aderă perfect și are transmisie luminoasă de 99%.' },
+  { id:6, icon:'🌈', name:'Folie Hidrogel Colorată', cat:'Hidrogel', compat:'Universal', price:22.99, stock:60, low:10, desc:'Folie hidrogel cu nuanță ușoară de culoare pentru un look personalizat. Disponibilă în mai multe variante. Aceleași proprietăți de protecție ca folia transparentă, cu un plus de stil.' },
+];
+const savedProducts = localStorage.getItem('products');
+if (savedProducts) {
+  products = JSON.parse(savedProducts);
+}
+
+function saveProducts() {
+  localStorage.setItem('products', JSON.stringify(products));
+}
+
+let nextId = 7;
+let currentFilter = 'toate';
+let editId = null;
+let selectedEmoji = '📱';
+let cart = []; // [{id, qty}]
+let detailProductId = null;
+const EMOJIS = ['📱','🛡️','💎','🔒','✨','🌈','🪩','🕶️'];
+
+/* ====== NAVIGARE ====== */
+function showPage(p) {
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(el => { el.classList.remove('active'); el.removeAttribute('aria-current'); });
+  document.getElementById('page-' + p).classList.add('active');
+  const nb = document.getElementById('nav-' + p);
+  nb.classList.add('active'); nb.setAttribute('aria-current', 'page');
+  if (p === 'catalog') renderCatalog();
+  if (p === 'stoc') { renderStats(); renderStoc(); }
+  if (p === 'raport') renderRaport();
+}
+
+/* ====== STATUS ====== */
+function getStatus(p) {
+  if (p.stock === 0) return { label: 'Epuizat', cls: 'stock-out' };
+  if (p.stock <= p.low) return { label: 'Stoc scăzut', cls: 'stock-low' };
+  return { label: 'În stoc', cls: 'stock-ok' };
+}
+
+/* ====== STATS ====== */
+function renderStats() {
+  const total = products.length;
+  const inStock = products.filter(p => p.stock > 0).length;
+  const lowStock = products.filter(p => p.stock > 0 && p.stock <= p.low).length;
+  const outStock = products.filter(p => p.stock === 0).length;
+  const totalVal = products.reduce((s, p) => s + p.price * p.stock, 0);
+  const html = `
+    <div class="stat-card"><div class="stat-label">Total produse</div><div class="stat-value">${total}</div><div class="stat-sub">${inStock} în stoc</div></div>
+    <div class="stat-card"><div class="stat-label">Stoc scăzut</div><div class="stat-value" style="color:var(--warn)">${lowStock}</div><div class="stat-sub">sub prag alertă</div></div>
+    <div class="stat-card"><div class="stat-label">Epuizate</div><div class="stat-value" style="color:var(--danger)">${outStock}</div><div class="stat-sub">necesită reaprovizionare</div></div>
+    <div class="stat-card"><div class="stat-label">Valoare stoc</div><div class="stat-value">${Math.round(totalVal).toLocaleString('ro-RO')} RON</div><div class="stat-sub">toate produsele</div></div>
+  `;
+  const el = document.getElementById('stats-row');
+  if (el) el.innerHTML = html;
+  document.getElementById('low-badge').textContent = products.filter(p => p.stock <= p.low).length;
+}
+
+/* ====== FILTER ====== */
+function setFilter(f, el) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderCatalog();
+}
+
+/* ====== CATALOG ====== */
+function renderCatalog() {
+  const q = (document.getElementById('search-input').value || '').toLowerCase();
+  const list = products.filter(p =>
+    (currentFilter === 'toate' || p.cat === currentFilter) &&
+    (p.name.toLowerCase().includes(q) || p.compat.toLowerCase().includes(q))
+  );
+  const grid = document.getElementById('product-grid');
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty-state"><i class="ti ti-package-off" aria-hidden="true"></i>Niciun produs găsit</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(p => {
+    const st = getStatus(p);
+    const inCart = cart.find(c => c.id === p.id);
+    const disabled = p.stock === 0 ? 'disabled' : '';
+    const cartLabel = inCart ? `În coș (${inCart.qty})` : 'Adaugă în coș';
+    return `
+      <article class="product-card" role="listitem">
+        <div class="product-thumb" onclick="openDetail(${p.id})" role="button" tabindex="0" aria-label="Vezi detalii ${escHtml(p.name)}" onkeydown="if(event.key==='Enter')openDetail(${p.id})">
+          <span aria-hidden="true">${p.icon}</span>
+          <div class="thumb-overlay"><i class="ti ti-eye" aria-hidden="true"></i> Detalii</div>
+          <span class="stock-badge ${st.cls} stock-badge-abs">${st.label}</span>
+        </div>
+        <div class="product-body">
+          <div class="product-name">${escHtml(p.name)}</div>
+          <div class="product-meta">${escHtml(p.cat)} · ${escHtml(p.compat)}</div>
+          <div class="product-price">${p.price.toFixed(2)} RON</div>
+          <button class="add-cart-btn" onclick="addToCart(${p.id})" ${disabled} aria-label="${p.stock === 0 ? 'Produs epuizat' : 'Adaugă ' + escHtml(p.name) + ' în coș'}">
+            <i class="ti ti-shopping-cart-plus" aria-hidden="true"></i>
+            ${p.stock === 0 ? 'Epuizat' : cartLabel}
+          </button>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+/* ====== DETAIL MODAL ====== */
+function openDetail(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  detailProductId = id;
+  const st = getStatus(p);
+  const body = document.getElementById('detail-modal-body');
+  body.innerHTML = `
+    <div class="detail-thumb">${p.icon}</div>
+    <div class="detail-name">${escHtml(p.name)}</div>
+    <div class="detail-meta">${escHtml(p.cat)} · ${escHtml(p.compat)}</div>
+    <div class="detail-price">${p.price.toFixed(2)} RON</div>
+    <div class="detail-stock-info">
+      <span class="stock-badge ${st.cls}">${st.label}</span>
+      <span style="font-size:13px;color:var(--text-secondary);">${p.stock > 0 ? p.stock + ' unități disponibile' : 'Momentan indisponibil'}</span>
+    </div>
+    <div class="detail-desc">${p.desc ? escHtml(p.desc) : '<em style="opacity:0.5;">Fără descriere. Adaugă una din Gestiune stoc → Editează.</em>'}</div>
+  `;
+  const addBtn = document.getElementById('detail-add-btn');
+  addBtn.disabled = p.stock === 0;
+  addBtn.style.opacity = p.stock === 0 ? '0.4' : '1';
+  document.getElementById('detail-overlay').classList.add('open');
+}
+function addToCartFromDetail() {
+  if (detailProductId !== null) { addToCart(detailProductId); closeDetail(); }
+}
+function closeDetail() { document.getElementById('detail-overlay').classList.remove('open'); }
+function closeDetailOverlay(e) { if (e.target === document.getElementById('detail-overlay')) closeDetail(); }
+
+/* ====== CART ====== */
+function toggleCart() {
+  document.getElementById('cart-panel').classList.toggle('open');
+}
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  if (!p || p.stock === 0) return;
+  const existing = cart.find(c => c.id === id);
+  const totalInCart = existing ? existing.qty : 0;
+  if (totalInCart >= p.stock) { toast('Stoc insuficient!'); return; }
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ id, qty: 1 });
+  }
+  renderCart();
+  renderCatalog();
+  toast(`Adăugat în coș: ${p.name}`);
+}
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  renderCart();
+  renderCatalog();
+}
+function changeCartQty(id, delta) {
+  const p = products.find(x => x.id === id);
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  const newQty = item.qty + delta;
+  if (newQty <= 0) { removeFromCart(id); return; }
+  if (newQty > p.stock) { toast('Stoc insuficient!'); return; }
+  item.qty = newQty;
+  renderCart();
+  renderCatalog();
+}
+function renderCart() {
+  const body = document.getElementById('cart-body');
+  const foot = document.getElementById('cart-foot');
+  const badge = document.getElementById('cart-badge');
+  const totalItems = cart.reduce((s, c) => s + c.qty, 0);
+  badge.textContent = totalItems;
+
+  if (!cart.length) {
+    body.innerHTML = `<div class="cart-empty"><i class="ti ti-shopping-cart-off" aria-hidden="true"></i>Coșul este gol.<br><span style="font-size:12px;margin-top:6px;display:block;">Adaugă produse din catalog.</span></div>`;
+    foot.style.display = 'none';
+    return;
+  }
+  foot.style.display = 'block';
+  let total = 0;
+  body.innerHTML = cart.map(item => {
+    const p = products.find(x => x.id === item.id);
+    if (!p) return '';
+    const subtotal = p.price * item.qty;
+    total += subtotal;
+    return `
+      <div class="cart-item">
+        <div class="cart-item-icon">${p.icon}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${escHtml(p.name)}</div>
+          <div class="cart-item-price">${p.price.toFixed(2)} RON × ${item.qty} = <strong>${subtotal.toFixed(2)} RON</strong></div>
+        </div>
+        <div class="cart-item-ctrl">
+          <button class="stock-btn" onclick="changeCartQty(${p.id},-1)" aria-label="Scade cantitate">−</button>
+          <span class="stock-num">${item.qty}</span>
+          <button class="stock-btn" onclick="changeCartQty(${p.id},1)" aria-label="Crește cantitate">+</button>
+          <button class="btn btn-sm btn-danger" onclick="removeFromCart(${p.id})" style="margin-left:4px;" aria-label="Elimină din coș"><i class="ti ti-trash"></i></button>
+        </div>
+      </div>`;
+  }).join('');
+  document.getElementById('cart-total').textContent = total.toFixed(2) + ' RON';
+  document.getElementById('cart-items-count').textContent = totalItems + ' produs' + (totalItems === 1 ? '' : 'e') + ' în coș';
+}
+
+/* ====== FINALIZE ORDER ====== */
+function finalizeOrder() {
+  if (!cart.length) return;
+  const lines = [];
+  let total = 0;
+  cart.forEach(item => {
+    const p = products.find(x => x.id === item.id);
+    if (!p) return;
+    p.stock = Math.max(0, p.stock - item.qty);
+    const sub = p.price * item.qty;
+    total += sub;
+    lines.push({ name: p.name, qty: item.qty, sub });
+  });
+  const summary = document.getElementById('order-summary');
+  summary.innerHTML = lines.map(l =>
+    `<div class="order-summary-row"><span>${escHtml(l.name)} ×${l.qty}</span><span>${l.sub.toFixed(2)} RON</span></div>`
+  ).join('') + `<div class="order-summary-row"><span>Total comandă</span><span>${total.toFixed(2)} RON</span></div>`;
+  saveProducts();
+  cart = [];
+  renderCart();
+  renderStats();
+  document.getElementById('cart-panel').classList.remove('open');
+  document.getElementById('order-overlay').classList.add('open');
+}
+function closeOrderModal() {
+  document.getElementById('order-overlay').classList.remove('open');
+  renderCatalog();
+}
+
+/* ====== STOC TABLE ====== */
+function renderStoc() {
+  const q = (document.getElementById('stoc-search').value || '').toLowerCase();
+  const list = products.filter(p => p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q));
+  const tbody = document.getElementById('stoc-tbody');
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text-secondary);padding:2rem;">Niciun produs găsit</td></tr>';
+    return;
+  }
+  tbody.innerHTML = list.map(p => {
+    const st = getStatus(p);
+    return `
+      <tr>
+        <td><span aria-hidden="true" style="margin-right:8px;">${p.icon}</span>${escHtml(p.name)}</td>
+        <td>${escHtml(p.cat)}</td>
+        <td style="color:var(--text-secondary);">${escHtml(p.compat)}</td>
+        <td>${p.price.toFixed(2)} RON</td>
+        <td>
+          <div class="stock-ctrl">
+            <button class="stock-btn" onclick="changeStock(${p.id},-1)" aria-label="Scade stoc">−</button>
+            <span class="stock-num">${p.stock}</span>
+            <button class="stock-btn" onclick="changeStock(${p.id},1)" aria-label="Crește stoc">+</button>
+          </div>
+        </td>
+        <td><span class="stock-badge ${st.cls}" style="position:static;">${st.label}</span></td>
+        <td>
+          <div style="display:flex;gap:4px;">
+            <button class="btn btn-sm" onclick="openEdit(${p.id})" aria-label="Editează ${escHtml(p.name)}"><i class="ti ti-edit" aria-hidden="true"></i></button>
+            <button class="btn btn-sm btn-danger" onclick="deleteProduct(${p.id})" aria-label="Șterge ${escHtml(p.name)}"><i class="ti ti-trash" aria-hidden="true"></i></button>
+          </div>
+        </td>
+      </tr>`;
+  }).join('');
+}
+
+/* ====== RAPORT ====== */
+function renderRaport() {
+  const lowStock = products.filter(p => p.stock <= p.low).sort((a,b) => a.stock - b.stock);
+  const topPrice = [...products].sort((a,b) => b.price - a.price).slice(0,5);
+  const totalQty = products.reduce((s,p) => s + p.stock, 0);
+  const totalVal = products.reduce((s,p) => s + p.price * p.stock, 0);
+  const outStock = products.filter(p => p.stock === 0).length;
+  const cats = [...new Set(products.map(p => p.cat))].length;
+  document.getElementById('raport-stats').innerHTML = `
+    <div class="stat-card"><div class="stat-label">Categorii active</div><div class="stat-value">${cats}</div></div>
+    <div class="stat-card"><div class="stat-label">Unități în stoc</div><div class="stat-value">${totalQty}</div></div>
+    <div class="stat-card"><div class="stat-label">Valoare stoc</div><div class="stat-value">${Math.round(totalVal).toLocaleString('ro-RO')} RON</div></div>
+    <div class="stat-card"><div class="stat-label">Produse epuizate</div><div class="stat-value" style="color:var(--danger)">${outStock}</div></div>
+  `;
+  document.getElementById('low-tbody').innerHTML = lowStock.length
+    ? lowStock.map(p => `<tr><td>${p.icon} ${escHtml(p.name)}</td><td><span style="font-weight:500;color:${p.stock===0?'var(--danger)':'var(--warn)'}">${p.stock}</span> / ${p.low} min</td></tr>`).join('')
+    : '<tr><td colspan="2" style="padding:1.5rem;color:var(--text-secondary);text-align:center;">Toate produsele au stoc suficient 🎉</td></tr>';
+  document.getElementById('top-tbody').innerHTML = topPrice.map(p => `<tr><td>${p.icon} ${escHtml(p.name)}</td><td style="font-weight:500;color:var(--accent)">${p.price.toFixed(2)} RON</td></tr>`).join('');
+}
+
+/* ====== SCHIMB STOC ====== */
+function changeStock(id, delta) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  p.stock = Math.max(0, p.stock + delta);
+  saveProducts();
+  renderStoc(); renderStats();
+  toast(delta > 0 ? `+1 stoc: ${p.name}` : `-1 stoc: ${p.name}`);
+}
+
+/* ====== STERGERE ====== */
+function deleteProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  if (confirm(`Ștergi "${p.name}"?`)) {
+    products = products.filter(x => x.id !== id);
+    saveProducts();
+    cart = cart.filter(c => c.id !== id);
+    renderStoc(); renderStats(); renderCart();
+    toast(`Produs șters: ${p.name}`);
+  }
+}
+
+/* ====== EMOJI ====== */
+function selectEmoji(el, emoji) {
+  document.querySelectorAll('.emoji-opt').forEach(e => { e.classList.remove('selected'); e.setAttribute('aria-pressed','false'); });
+  el.classList.add('selected'); el.setAttribute('aria-pressed','true');
+  selectedEmoji = emoji;
+}
+
+/* ====== MODAL ADD ====== */
+function openAddModal() {
+  editId = null; selectedEmoji = '📱';
+  document.querySelectorAll('.emoji-opt').forEach((e,i) => { e.classList.toggle('selected',i===0); e.setAttribute('aria-pressed',i===0?'true':'false'); });
+  document.getElementById('modal-title').textContent = 'Adaugă produs nou';
+  ['f-name','f-compat','f-price','f-stock','f-desc'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('f-cat').value = '';
+  document.getElementById('f-low').value = '5';
+  document.getElementById('modal-overlay').classList.add('open');
+  document.getElementById('f-name').focus();
+}
+
+/* ====== MODAL EDIT ====== */
+function openEdit(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  editId = id; selectedEmoji = p.icon;
+  document.getElementById('modal-title').textContent = 'Editează produs';
+  document.getElementById('f-name').value = p.name;
+  document.getElementById('f-cat').value = p.cat;
+  document.getElementById('f-compat').value = p.compat;
+  document.getElementById('f-price').value = p.price;
+  document.getElementById('f-stock').value = p.stock;
+  document.getElementById('f-low').value = p.low;
+  document.getElementById('f-desc').value = p.desc || '';
+  document.querySelectorAll('.emoji-opt').forEach((el,i) => { const m=EMOJIS[i]===p.icon; el.classList.toggle('selected',m); el.setAttribute('aria-pressed',m?'true':'false'); });
+  document.getElementById('modal-overlay').classList.add('open');
+  document.getElementById('f-name').focus();
+}
+
+/* ====== SAVE ====== */
+function saveProduct() {
+  const name = document.getElementById('f-name').value.trim();
+  const cat = document.getElementById('f-cat').value;
+  const compat = document.getElementById('f-compat').value.trim() || 'Universal';
+  const price = parseFloat(document.getElementById('f-price').value);
+  const stock = parseInt(document.getElementById('f-stock').value, 10);
+  const low = parseInt(document.getElementById('f-low').value, 10) || 5;
+  const desc = document.getElementById('f-desc').value.trim();
+  if (!name || !cat || isNaN(price) || price < 0 || isNaN(stock) || stock < 0) { toast('Completează câmpurile obligatorii (*)!'); return; }
+  if (editId !== null) {
+    const p = products.find(x => x.id === editId);
+    Object.assign(p, { icon: selectedEmoji, name, cat, compat, price, stock, low, desc });
+    toast(`Actualizat: ${name}`);
+  } else {
+    products.push({ id: nextId++, icon: selectedEmoji, name, cat, compat, price, stock, low, desc });
+    toast(`Adăugat: ${name}`);
+  }
+  saveProducts();
+  closeModal(); renderStoc(); renderStats();
+}
+
+/* ====== CLOSE MODALS ====== */
+function closeModal() { document.getElementById('modal-overlay').classList.remove('open'); }
+function closeModalOverlay(e) { if (e.target === document.getElementById('modal-overlay')) closeModal(); }
+
+/* ====== ESC ====== */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeModal(); closeDetail();
+    document.getElementById('cart-panel').classList.remove('open');
+  }
+});
+
+/* ====== TOAST ====== */
+let toastTimer;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.innerHTML = `<i class="ti ti-check-circle" aria-hidden="true"></i>${msg}`;
+  el.classList.add('show'); clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+/* ====== ESCAPE HTML ====== */
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ====== INIT ====== */
+renderCatalog();
+renderCart();
+</script>
+</body>
+</html>
